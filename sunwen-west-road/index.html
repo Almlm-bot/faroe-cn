@@ -18,77 +18,24 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#origin">Skip to content</a>
+    <article class="page">
+      <header class="masthead" id="origin">
+        <p class="kicker" data-bind="hero.kicker"></p>
+        <h1>
+          <span data-bind="hero.titleLine1"></span>
+          <span data-bind="hero.titleLine2"></span>
+        </h1>
+        <p class="dek" data-bind="hero.subtitle"></p>
+        <p class="lead" data-bind="hero.lead"></p>
+        <ul class="facts" id="statsList"></ul>
+      </header>
 
-    <header class="site-header" id="siteHeader">
-      <a class="brand" href="#origin">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-text">
-          <strong data-bind="brand.title"></strong>
-          <small data-bind="brand.subtitle"></small>
-        </span>
-      </a>
-      <nav class="nav-desktop" aria-label="Primary">
-        <a href="#origin">Origin</a>
-        <a href="#map">Map</a>
-        <a href="#street">Street</a>
-        <a href="#renewal">Renewal</a>
-        <a href="#buildings">Buildings</a>
-      </nav>
-      <button
-        type="button"
-        class="menu-btn"
-        id="menuToggle"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="navDrawer"
-      >
-        <span></span><span></span><span></span>
-      </button>
-    </header>
+      <figure class="opener">
+        <img src="assets/hero-arcade.svg" alt="" />
+      </figure>
 
-    <aside class="drawer" id="navDrawer" hidden>
-      <div class="drawer-backdrop" data-close-drawer></div>
-      <div class="drawer-panel" role="dialog" aria-label="Menu">
-        <button type="button" class="drawer-close" data-close-drawer aria-label="Close">
-          ×
-        </button>
-        <p class="drawer-kicker">Sunwen West · Zhongshan</p>
-        <nav id="drawerNav"></nav>
-      </div>
-    </aside>
-
-    <main>
-      <section class="hero" id="origin">
-        <div class="hero-sky" aria-hidden="true">
-          <img class="hero-arcade" src="assets/hero-arcade.svg" alt="" />
-          <div class="hero-veil"></div>
-        </div>
-        <div class="hero-copy">
-          <p class="kicker" data-bind="hero.kicker"></p>
-          <h1>
-            <span class="title-line" data-bind="hero.titleLine1"></span>
-            <span class="title-line" data-bind="hero.titleLine2"></span>
-          </h1>
-          <p class="hero-sub" data-bind="hero.subtitle"></p>
-          <p class="hero-lead" data-bind="hero.lead"></p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#map" data-bind="hero.ctaMap"></a>
-            <a class="btn btn-ghost" href="#buildings" data-bind="hero.ctaBuildings"></a>
-          </div>
-        </div>
-        <a class="scroll-hint" href="#map" data-bind="hero.scroll"></a>
-      </section>
-
-      <section class="stats-band" aria-label="Street facts">
-        <ul class="stats" id="statsList"></ul>
-      </section>
-
-      <section class="section" id="map">
-        <div class="section-head">
-          <p class="eyebrow" data-bind="map.eyebrow"></p>
-          <h2 data-bind="map.title"></h2>
-        </div>
+      <section id="map">
+        <h2 data-bind="map.title"></h2>
         <figure class="map-frame" id="mapFrameWrap">
           <iframe
             id="mapFrame"
@@ -106,11 +53,8 @@
         </p>
       </section>
 
-      <section class="section" id="street">
-        <div class="section-head">
-          <p class="eyebrow" data-bind="street.eyebrow"></p>
-          <h2 data-bind="street.title"></h2>
-        </div>
+      <section id="street">
+        <h2 data-bind="street.title"></h2>
         <div class="prose" id="streetProse"></div>
 
         <figure class="compare" id="qilouCompare">
@@ -149,78 +93,39 @@
         <blockquote class="pull-quote" data-bind="street.aging"></blockquote>
       </section>
 
-      <section class="section section-tint" id="renewal">
-        <div class="section-head">
-          <p class="eyebrow" data-bind="renewal.eyebrow"></p>
-          <h2 data-bind="renewal.title"></h2>
-        </div>
+      <section id="renewal">
+        <h2 data-bind="renewal.title"></h2>
         <div class="prose" id="renewalProse"></div>
-        <ul class="chip-row" id="landmarkList"></ul>
+        <ul class="plain-list" id="landmarkList"></ul>
 
-        <article class="topic" id="theater">
-          <div class="topic-media theater-media" aria-hidden="true">
-            <div class="terrace"></div>
-            <div class="terrace"></div>
-            <div class="terrace"></div>
-            <p>Yandun Hill · open-air stage</p>
-          </div>
-          <div class="topic-body">
-            <h3 data-bind="renewal.theaterTitle"></h3>
-            <div class="prose" id="theaterProse"></div>
-          </div>
-        </article>
+        <h3 data-bind="renewal.theaterTitle"></h3>
+        <div class="prose" id="theaterProse"></div>
 
-        <div class="principle">
-          <p class="eyebrow" data-bind="renewal.principleEyebrow"></p>
-          <h3 data-bind="renewal.principleTitle"></h3>
-          <div class="prose" id="principleProse"></div>
-          <ol class="method-list" id="methodList"></ol>
-        </div>
+        <h3 data-bind="renewal.principleTitle"></h3>
+        <div class="prose" id="principleProse"></div>
+        <ol class="plain-list numbered" id="methodList"></ol>
 
-        <figure class="video-slot" id="videoSlot">
-          <div class="video-frame" id="videoFrame">
-            <button type="button" class="play-mark" aria-hidden="true">
-              <span></span>
-            </button>
-            <p class="video-placeholder" data-bind="video.placeholder"></p>
-          </div>
+        <figure class="video-slot" id="videoSlot" hidden>
+          <div class="video-frame" id="videoFrame"></div>
           <figcaption data-bind="video.caption"></figcaption>
         </figure>
       </section>
 
-      <section class="section" id="buildings">
-        <div class="section-head">
-          <p class="eyebrow" data-bind="buildings.eyebrow"></p>
-          <h2 data-bind="buildings.title"></h2>
-          <p class="section-lead" data-bind="buildings.lead"></p>
-        </div>
+      <section id="buildings">
+        <h2 data-bind="buildings.title"></h2>
+        <p class="section-lead" data-bind="buildings.lead"></p>
         <div class="building-list" id="buildingList"></div>
       </section>
 
-      <section class="section section-tint" id="timeline">
-        <div class="section-head">
-          <p class="eyebrow" data-bind="timeline.eyebrow"></p>
-          <h2 data-bind="timeline.title"></h2>
-        </div>
+      <section id="timeline">
+        <h2 data-bind="timeline.title"></h2>
         <ol class="timeline" id="timelineList"></ol>
-        <article class="restoration">
-          <h3 data-bind="timeline.restorationTitle"></h3>
-          <p data-bind="timeline.restoration"></p>
-        </article>
+        <h3 data-bind="timeline.restorationTitle"></h3>
+        <p class="restoration" data-bind="timeline.restoration"></p>
       </section>
 
-      <section class="close-band" id="welcome">
-        <blockquote data-bind="close.quote"></blockquote>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-brand">
-        <strong data-bind="footer.brand"></strong>
-        <small data-bind="footer.place"></small>
-      </div>
-      <p class="footer-credit" data-bind="footer.credit"></p>
-    </footer>
+      <p class="closing" data-bind="close.quote"></p>
+    </article>
 
     <script src="content.js"></script>
     <script src="app.js"></script>

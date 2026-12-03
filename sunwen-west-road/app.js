@@ -21,17 +21,6 @@
     if (href) el.setAttribute("href", href);
   });
 
-  const drawerNav = $("#drawerNav");
-  if (drawerNav) {
-    site.nav.forEach((item) => {
-      const a = document.createElement("a");
-      a.href = item.href;
-      a.textContent = item.label;
-      a.addEventListener("click", closeDrawer);
-      drawerNav.appendChild(a);
-    });
-  }
-
   const statsList = $("#statsList");
   if (statsList) {
     site.stats.forEach((stat) => {
@@ -159,9 +148,10 @@
     range.addEventListener("input", () => setCompare(range.value));
   }
 
+  const videoSlot = $("#videoSlot");
   const videoFrame = $("#videoFrame");
-  if (videoFrame && site.video.src) {
-    videoFrame.replaceChildren();
+  if (videoSlot && videoFrame && site.video.src) {
+    videoSlot.hidden = false;
     const video = document.createElement("video");
     video.controls = true;
     video.src = site.video.src;
@@ -173,18 +163,17 @@
   if (buildingList) {
     site.buildings.items.forEach((item) => {
       const article = document.createElement("article");
-      article.className = "building reveal";
+      article.className = "building";
       article.id = item.id;
 
-      const media = document.createElement("div");
-      media.className = "building-media";
       if (item.image) {
+        const media = document.createElement("div");
+        media.className = "building-media";
         const img = document.createElement("img");
         img.src = item.image;
         img.alt = item.name;
         media.appendChild(img);
-      } else {
-        media.textContent = item.imageLabel + " · " + item.name;
+        article.appendChild(media);
       }
 
       const body = document.createElement("div");
@@ -196,10 +185,6 @@
       body.append(year, heading);
       item.paragraphs.forEach((text) => {
         const p = document.createElement("p");
-        p.className = "prose-line";
-        p.style.color = "var(--muted)";
-        p.style.fontWeight = "300";
-        p.style.margin = "0 0 0.9rem";
         p.textContent = text;
         body.appendChild(p);
       });
@@ -219,7 +204,7 @@
         body.appendChild(floors);
       }
 
-      article.append(media, body);
+      article.appendChild(body);
       buildingList.appendChild(article);
     });
   }
@@ -228,7 +213,6 @@
   if (timelineList) {
     site.timeline.items.forEach((item) => {
       const li = document.createElement("li");
-      li.className = "reveal";
       const time = document.createElement("time");
       time.textContent = item.year;
       const p = document.createElement("p");
@@ -236,74 +220,5 @@
       li.append(time, p);
       timelineList.appendChild(li);
     });
-  }
-
-  const header = $("#siteHeader");
-  const onScroll = () => {
-    if (!header) return;
-    header.classList.toggle("scrolled", window.scrollY > 40);
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  const drawer = $("#navDrawer");
-  const menuBtn = $("#menuToggle");
-  function openDrawer() {
-    if (!drawer || !menuBtn) return;
-    drawer.hidden = false;
-    menuBtn.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
-  }
-  function closeDrawer() {
-    if (!drawer || !menuBtn) return;
-    drawer.hidden = true;
-    menuBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-  }
-  if (menuBtn) menuBtn.addEventListener("click", openDrawer);
-  document.querySelectorAll("[data-close-drawer]").forEach((el) => {
-    el.addEventListener("click", closeDrawer);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeDrawer();
-  });
-
-  const navLinks = [...document.querySelectorAll(".nav-desktop a")];
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-  if (sections.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-          });
-        });
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 }
-    );
-    sections.forEach((section) => io.observe(section));
-  }
-
-  document.querySelectorAll(".section, .close-band, .stats-band").forEach((el) => {
-    el.classList.add("reveal");
-  });
-  if ("IntersectionObserver" in window) {
-    const reveal = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            reveal.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
-  } else {
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
   }
 })();
